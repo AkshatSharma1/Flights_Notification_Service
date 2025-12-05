@@ -8,20 +8,27 @@ module.exports = (sequelize, DataTypes) => {
       // define association here
     }
   }
-  NotificationTicket.init({
-    subject: { type: DataTypes.STRING, allowNull: false },
-    content: { type: DataTypes.STRING, allowNull: false },
-    recepientEmail: { type: DataTypes.STRING, allowNull: false, validate:{isEmail: true} },
-    status: { 
-        type: DataTypes.ENUM, 
+  NotificationTicket.init(
+    {
+      subject: { type: DataTypes.STRING, allowNull: false },
+      content: { type: DataTypes.TEXT, allowNull: false },
+      recepientEmail: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        validate: { isEmail: true },
+      },
+      status: {
+        type: DataTypes.ENUM,
         values: [PENDING, SUCCESS, FAILED],
         defaultValue: PENDING,
-        allowNull: false
+        allowNull: false,
+      },
+      notificationTime: { type: DataTypes.DATE, allowNull: false },
     },
-    notificationTime: { type: DataTypes.DATE, allowNull: false }
-  }, {
-    sequelize,
-    modelName: 'NotificationTicket',
-  });
+    {
+      sequelize,
+      modelName: "NotificationTicket",
+    }
+  );
   return NotificationTicket;
 };

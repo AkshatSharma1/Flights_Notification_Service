@@ -4,44 +4,44 @@ const {Enums} = require('../utils/common')
 const {PENDING, SUCCESS, FAILED} = Enums.NOTIFICATION_STATUS
 module.exports = {
   async up(queryInterface, Sequelize) {
-    await queryInterface.createTable('NotificationTickets', {
+    await queryInterface.createTable("NotificationTickets", {
       id: {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
-        type: Sequelize.INTEGER
+        type: Sequelize.INTEGER,
       },
       subject: {
         type: Sequelize.STRING,
-        allowNull: false
+        allowNull: false,
       },
       content: {
-        type: Sequelize.STRING,
-        allowNull: false
+        type: Sequelize.TEXT, //for long texts for ai features
+        allowNull: false,
       },
       recepientEmail: {
         type: Sequelize.STRING,
         allowNull: false,
-        validate: { isEmail: true }
+        validate: { isEmail: true },
       },
       status: {
         type: Sequelize.ENUM,
         values: [PENDING, SUCCESS, FAILED],
         defaultValue: PENDING,
-        allowNull: false
+        allowNull: false,
       },
       notificationTime: {
         type: Sequelize.DATE,
-        allowNull: false
+        allowNull: false,
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE
-      }
+        type: Sequelize.DATE,
+      },
     });
   },
   async down(queryInterface, Sequelize) {
