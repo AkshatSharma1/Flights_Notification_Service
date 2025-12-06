@@ -4,7 +4,7 @@ const {Enums} = require('../utils/common')
 const {PENDING, SUCCESS, FAILED} = Enums.NOTIFICATION_STATUS
 module.exports = {
   async up(queryInterface, Sequelize) {
-    await queryInterface.createTable("NotificationTickets", {
+    await queryInterface.createTable("notification_tickets", {
       id: {
         allowNull: false,
         autoIncrement: true,
@@ -45,6 +45,6 @@ module.exports = {
     });
   },
   async down(queryInterface, Sequelize) {
-    await queryInterface.dropTable('NotificationTickets');
+    await queryInterface.dropTable("notification_tickets");
   }
 };

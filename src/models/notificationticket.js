@@ -28,6 +28,7 @@ module.exports = (sequelize, DataTypes) => {
     {
       sequelize,
       modelName: "NotificationTicket",
+      tableName: 'notification_tickets'
     }
   );
   return NotificationTicket;
